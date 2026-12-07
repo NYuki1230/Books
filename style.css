@@ -105,7 +105,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px;background-ima
 #forYou details[open] summary::after{transform:rotate(180deg)}
 #forYou summary .cap{margin-left:auto}
 #forYou summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
-#forYouBody h3{font-size:14px;font-weight:500;color:var(--mute);margin:24px 0 4px}
+#forYouBody h3{font-size:14px;font-weight:500;color:var(--ink);margin:24px 0 4px}
 #forYouBody ul{margin:0;padding-left:1.2em}
 #forYouBody li{margin:6px 0}
 .rec{padding:12px 0;border-bottom:1px solid var(--line)}
