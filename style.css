@@ -53,7 +53,9 @@ textarea{display:block;border-radius:20px;min-height:0;padding:10px 18px;line-he
 /* 入力候補(datalist)のブラウザ標準の三角形は隠す。候補は、入力の途中で出る。 */
 input[list]::-webkit-calendar-picker-indicator{display:none!important}
 /* 日付欄: 右のカレンダーアイコンに、日付が隠れないようにする */
-input[type=date]{min-width:0;padding:0 12px 0 16px;font-size:15px;letter-spacing:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;height:44px;min-width:0;padding:0 12px 0 16px;font-size:15px;line-height:1.2;letter-spacing:0}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}
+input[type=date]::-webkit-datetime-edit-fields-wrapper{padding:0}
 input[type=date]::-webkit-calendar-picker-indicator{margin:0 0 0 4px;padding:0}
 input[type=date]::-webkit-datetime-edit{padding:0}
 select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a0a0a5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
