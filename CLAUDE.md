@@ -12,7 +12,6 @@
   - 筑紫A丸ゴシックが iPhone で表示されるかは未確認。公開後に iPhone の Safari で確かめる(別の丸ゴシックに置き換わる場合は、そのまま使うか、配信方法を相談する。配信には Fontworks のライセンスの確認が必要)
   - 明朝とヒラギノは使わない
   - 元のブランドの名前とロゴは、アプリに入れない
-  - モックは `design/dark-preview-mono.html`(見た目の基準)
 - ビルド不要の HTML・CSS・JavaScript で作る(GitHub Pages でそのまま動く形)
 - ファイルの削除と GitHub への公開は、実行前に必ず私に確認する
 
@@ -29,7 +28,7 @@
 - `config.js`: Supabase の Project URL と publishable key だけを入れる
 - `manifest.webmanifest` / `sw.js` / `icons/`: ホーム画面に置くための設定(画面の部品だけ控える。本のデータは控えない)
 - `sql/books.sql`: Supabase で実行済みの SQL の控え
-- `design/`: デザインの資料とモック
+- `design/`: デザインの決めごと(`Revolut.md` のみ。モックは整理済み)
 
 ## ログイン
 
