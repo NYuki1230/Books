@@ -7,7 +7,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const FIELDS = ["title", "author", "genre", "series", "started_on", "finished_on", "format", "rating", "pages", "memo"];
 const F = [
   { k: "genre", l: "Genre", get: (b) => b.genre },
-  { k: "year", l: "Finished", get: (b) => (b.finished_on ? b.finished_on.slice(0, 4) : "Reading") },
+  { k: "year", l: "Finished", get: (b) => (b.finished_on ? b.finished_on.slice(0, 4) : "In Progress") },
   { k: "format", l: "Format", get: (b) => b.format },
   { k: "rating", l: "Rating", get: (b) => (b.rating ? String(b.rating) : "Not Rated") },
   { k: "author", l: "Author", get: (b) => b.author },
@@ -192,7 +192,7 @@ function renderFilters() {
   const parts = F.map((f) => {
     const opts = [...new Set(books.map(f.get))].filter((o) => o !== "" && o != null);
     opts.sort((a, b) =>
-      f.k === "year" ? (a === "Reading" ? -1 : b === "Reading" ? 1 : b - a)
+      f.k === "year" ? (a === "In Progress" ? -1 : b === "In Progress" ? 1 : b - a)
       : f.k === "rating" ? (a === "Not Rated" ? 1 : b === "Not Rated" ? -1 : b - a)
       : String(a).localeCompare(String(b), "ja"));
     if (sel[f.k] && !opts.includes(sel[f.k])) sel[f.k] = "";
@@ -211,7 +211,7 @@ function renderList() {
   $("list").innerHTML = rs.length
     ? rs.map((b) => {
         const extra = [b.format, b.pages ? b.pages + "p" : "", b.rating ? "Rating " + b.rating : ""].filter(Boolean).join(" · ");
-        return `<button class="row${b.finished_on ? "" : " now1"}" type="button" data-id="${esc(b.id)}"><span><span class="t">${esc(b.title)}</span><span class="m">${b.genre ? `<span class="tag">${esc(b.genre)}</span>` : ""}${esc(b.author)}${extra ? " · " + esc(extra) : ""}</span></span><span class="r">${esc(b.started_on || "-")} →<br>${esc(b.finished_on || "Reading")}</span></button>`;
+        return `<button class="row${b.finished_on ? "" : " now1"}" type="button" data-id="${esc(b.id)}"><span><span class="t">${esc(b.title)}</span><span class="m">${b.genre ? `<span class="tag">${esc(b.genre)}</span>` : ""}${esc(b.author)}${extra ? " · " + esc(extra) : ""}</span></span><span class="r">${esc(b.started_on || "-")} →<br>${esc(b.finished_on || "In Progress")}</span></button>`;
       }).join("")
     : `<p class="empty">${books.length ? "No books match." : "No books yet. Tap + Add Book."}</p>`;
   $("cnt").textContent = books.length ? `${all.length} of ${books.length} Books` : "";
