@@ -176,7 +176,7 @@ function renderFilters() {
   $("filters").innerHTML = parts.join("") + (any ? `<button class="btn" id="bClear" type="button">Clear</button>` : "");
 }
 
-const SHOW = 5;
+const SHOW = 3;
 let expanded = false;
 function renderList() {
   const all = books.filter((b) => F.every((f) => !sel[f.k] || f.get(b) === sel[f.k])).sort(cmp);
