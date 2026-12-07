@@ -87,6 +87,24 @@ async function load() {
     return o;
   });
   render();
+  loadRecs();
+}
+
+/* ---------- For You ---------- */
+// おすすめは Supabase の recs 表にある(読むだけ)。表や行がなければ、この欄は出さない。
+async function loadRecs() {
+  const { data, error } = await sb.from("recs").select("content, updated_on").maybeSingle();
+  const c = !error && data && data.content;
+  $("forYou").hidden = !c;
+  if (!c) return;
+  const list = (arr) => (arr || []).map((t) => `<li>${esc(t)}</li>`).join("");
+  const items = (c.items || []).map((i) =>
+    `<div class="rec"><b>${esc(i.title)}</b><span class="m">${i.genre ? `<span class="tag">${esc(i.genre)}</span>` : ""}${esc(i.author)}</span><p>${esc(i.reason)}</p></div>`).join("");
+  $("forYouBody").innerHTML =
+    (items ? `<h3>Picks</h3>${items}` : "") +
+    (c.facts && c.facts.length ? `<h3>What I noticed</h3><ul>${list(c.facts)}</ul>` : "") +
+    (c.guesses && c.guesses.length ? `<h3>My guesses</h3><ul>${list(c.guesses)}</ul>` : "");
+  $("forYouDate").textContent = `Updated ${data.updated_on}`;
 }
 
 /* ---------- 描画 ---------- */
