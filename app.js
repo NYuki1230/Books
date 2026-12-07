@@ -106,6 +106,34 @@ async function loadRecs() {
   $("forYouDate").textContent = `Updated ${data.updated_on}`;
 }
 
+// 貼り付けた JSON を、recs 表に保存する。形が違うときは、保存せずに理由を出す。
+function parseRecs(text) {
+  let c;
+  try { c = JSON.parse(text); } catch { return { error: "This is not valid JSON.", hint: "Paste the whole text Claude gave you, from { to }." }; }
+  if (!c || typeof c !== "object" || Array.isArray(c)) return { error: "The JSON must be an object.", hint: 'It should start with { "items": [ ... ].' };
+  if (!Array.isArray(c.items) || !c.items.length) return { error: "No items found.", hint: '"items" must be a list with at least one book.' };
+  const bad = c.items.findIndex((i) => !i || !i.title || !i.author || !i.reason);
+  if (bad >= 0) return { error: `Item ${bad + 1} is incomplete.`, hint: "Each item needs title, author and reason." };
+  if (c.facts != null && !Array.isArray(c.facts)) return { error: '"facts" must be a list.', hint: "Use [ \"...\", \"...\" ]." };
+  return { content: { facts: c.facts || [], items: c.items } };
+}
+async function saveRecs() {
+  const r = parseRecs($("iRecs").value);
+  if (r.error) { $("recsMsg").innerHTML = msg("err", r.error, r.hint); return; }
+  if (!navigator.onLine) { $("recsMsg").innerHTML = offlineMsg(); return; }
+  const { data: u } = await sb.auth.getUser();
+  if (!u || !u.user) { $("recsMsg").innerHTML = msg("err", "You're signed out.", "Sign in again."); return; }
+  const d = new Date(), pad = (n) => String(n).padStart(2, "0");
+  const { error } = await sb.from("recs").upsert(
+    { user_id: u.user.id, content: r.content, updated_on: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` },
+    { onConflict: "user_id" });
+  if (error) { $("recsMsg").innerHTML = msg("err", "Couldn't save.", "Try again. If it keeps happening, run sql/recs-write.sql in Supabase."); return; }
+  $("dlgRecs").close();
+  await loadRecs();
+  $("forYou").querySelector("details").open = true;
+  banner(msg("ok", "Updated.", "For You"));
+}
+
 /* ---------- 描画 ---------- */
 const cmp = (a, b) => (b.started_on || "").localeCompare(a.started_on || "") || (b.finished_on || "").localeCompare(a.finished_on || "");
 
@@ -314,6 +342,9 @@ function wireEvents() {
   $("bookForm").addEventListener("submit", save);
   ["iStarted", "iFinished"].forEach((id) => $(id).addEventListener("input", syncDates));
   $("bCancel").addEventListener("click", () => $("dlg").close());
+  $("bRecs").addEventListener("click", () => { $("iRecs").value = ""; $("recsMsg").innerHTML = ""; $("dlgRecs").showModal(); $("iRecs").focus(); });
+  $("bRecsCancel").addEventListener("click", () => $("dlgRecs").close());
+  $("recsForm").addEventListener("submit", (e) => { e.preventDefault(); saveRecs(); });
   $("bDelete").addEventListener("click", remove);
 
   $("more").addEventListener("click", () => { expanded = !expanded; renderList(); if (!expanded) $("list").scrollIntoView({ block: "start" }); });

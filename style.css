@@ -98,6 +98,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px;background-ima
 .foot button{background:none;border:0;padding:8px 4px;font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .foot button:hover{color:var(--ink)}
 .foot button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+#iRecs{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.6;min-height:200px}
 /* For You */
 #forYou summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:24px;line-height:1.5;color:var(--ink);font-weight:500}
 #forYou summary::-webkit-details-marker{display:none}

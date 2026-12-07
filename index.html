@@ -72,6 +72,8 @@
  </section>
 
  <footer class="foot">
+  <button type="button" id="bRecs">Update For You</button>
+  <span aria-hidden="true">·</span>
   <button type="button" id="bExport">Export JSON</button>
   <span aria-hidden="true">·</span>
   <button type="button" id="bOut">Sign Out</button>
@@ -105,6 +107,20 @@
    <button class="btn danger" id="bDelete" type="button" hidden>Delete</button>
   </div>
   <div id="formMsg" aria-live="polite"></div>
+ </form>
+</dialog>
+
+<!-- For You の更新(JSON を貼って保存) -->
+<dialog id="dlgRecs">
+ <form id="recsForm" autocomplete="off" novalidate>
+  <h2>Update For You</h2>
+  <p class="cap">Paste the JSON that Claude gave you.</p>
+  <div class="field" style="margin-top:16px"><label for="iRecs">JSON</label><textarea id="iRecs" rows="10" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></div>
+  <div id="recsMsg" aria-live="polite"></div>
+  <div class="acts">
+   <button class="btn pri" id="bRecsSave" type="submit">Save</button>
+   <button class="btn" id="bRecsCancel" type="button">Cancel</button>
+  </div>
  </form>
 </dialog>
 
