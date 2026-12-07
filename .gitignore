@@ -1,0 +1,8 @@
+.DS_Store
+.claude/
+# 本のデータ(書き出した JSON)は、リポジトリに入れない
+*Export*.json
+*.export.json
+
+# 設計資料とモック(公開しない)
+design/
