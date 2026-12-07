@@ -144,7 +144,7 @@ function renderInsights(done) {
 
 function renderFilters() {
   const parts = F.map((f) => {
-    const opts = [...new Set(books.map(f.get))];
+    const opts = [...new Set(books.map(f.get))].filter((o) => o !== "" && o != null);
     opts.sort((a, b) =>
       f.k === "year" ? (a === "Reading" ? -1 : b === "Reading" ? 1 : b - a)
       : f.k === "rating" ? (a === "Not Rated" ? 1 : b === "Not Rated" ? -1 : b - a)
@@ -174,6 +174,8 @@ function renderList() {
 }
 
 /* ---------- フォーム ---------- */
+// iPhone の日付欄は、空のとき何も出ない。空かどうかを印にして、薄い案内を出す
+function syncDates() { ["iStarted", "iFinished"].forEach((id) => $(id).classList.toggle("empty", !$(id).value)); }
 function openForm(id) {
   const b = id ? books.find((x) => x.id === id) : null;
   editId = b ? b.id : null;
@@ -185,6 +187,7 @@ function openForm(id) {
   $("iSeries").value = v.series || "";
   $("iStarted").value = v.started_on || "";
   $("iFinished").value = v.finished_on || "";
+  syncDates();
   $("iFormat").value = v.format || "Paper";
   $("iRating").value = v.rating || "";
   $("iPages").value = v.pages || "";
@@ -291,6 +294,7 @@ function wireEvents() {
 
   $("bAdd").addEventListener("click", () => openForm(null));
   $("bookForm").addEventListener("submit", save);
+  ["iStarted", "iFinished"].forEach((id) => $(id).addEventListener("input", syncDates));
   $("bCancel").addEventListener("click", () => $("dlg").close());
   $("bDelete").addEventListener("click", remove);
 
