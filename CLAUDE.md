@@ -1,6 +1,6 @@
 # Books
 
-読書ログの Web アプリ(PWA)。画面は1つにまとめる(Reading・Overview・Log・Insights・For You を縦に並べ、右下の「＋ Add Book」でフォームを開く)。Reading・Overview・Log・フォーム・Insights は作成済みで、公開済み(`https://nyuki1230.github.io/Books/`、GitHub Pages)。For You は、あとで足す(おすすめを AI で出すなら、API キーをアプリに入れず、Supabase の Edge Function などサーバー側に置く)。アプリの文言は英語にそろえる。
+読書ログの Web アプリ(PWA)。画面は1つにまとめる(In Progress・Overview・Log・Insights・For You を縦に並べ、右下の「＋ Add Book」でフォームを開く)。すべて作成済みで、公開済み(`https://nyuki1230.github.io/Books/`、GitHub Pages)。おすすめを AI がアプリから直接出す仕組みにするなら、API キーをアプリに入れず、Supabase の Edge Function などサーバー側に置く(費用と手間を先に相談する)。アプリの文言は英語にそろえる。
 
 ## 進め方
 
@@ -27,7 +27,8 @@
 - `index.html` / `style.css` / `app.js`: 画面と動き(ビルド不要。Supabase は CDN の ES モジュールで読む)
 - `config.js`: Supabase の Project URL と publishable key だけを入れる
 - `manifest.webmanifest` / `sw.js` / `icons/`: ホーム画面に置くための設定(画面の部品だけ控える。本のデータは控えない)
-- `sql/books.sql`: Supabase で実行済みの SQL の控え
+- `sql/books.sql`: Supabase で実行済みの SQL の控え(books テーブル)
+- `sql/recs.sql` / `sql/recs-write.sql`: For You の `recs` テーブルと、アプリから書き込むための権限の SQL
 - `design/`: デザインの決めごと(`Revolut.md` のみ。モックは整理済み)
 
 ## ログイン
@@ -44,6 +45,26 @@
 - JSON の取り込みでは、空文字を `null` にし、`rating` と `pages` を数値にする
 - 同じ `id` は二重に入れない
 - 並び順: 開始日の新しい順、次に読了日の新しい順
+
+## 計算と入力のルール
+
+- 読書中: 読了日(Finished)が空欄の本は、読書中(In Progress)として扱う
+- 年の区分: 読了日の年で数える。読書中の本は、年ごとの集計とグラフに含めない
+- Pages Read: 読了した本のページ数の合計。ページ数が空欄の本は 0 として扱う
+- 評価(Rating)は 1〜5。空欄は未評価(Not Rated)
+- Title と Author は必須。空欄なら保存せず、エラーを出す
+- 読了日が開始日より前なら、保存せず、エラーを出す
+- 文字の欄(Title・Author・Genre・Series・Memo)の全角の括弧は、半角に直して保存する
+- Format は Paper / Kindle / Audible / Other。既定は Paper
+- ジャンルは色分けせず、文字のラベルで示す
+- 背表紙の表示(本棚風の画面)は作らない
+
+## For You
+
+- 中身は Supabase の `recs` テーブル(1人1行、JSON)。アプリの「Update For You」に、Claude が作った JSON を貼って保存する
+- JSON の形: `{"items": [{"title", "author", "genre", "reason"}], "facts": ["..."]}`。items が Picks、facts が What I noticed として出る
+- おすすめの冊数に制限はない(内容に合わせて決める)。ログにある本と、過去におすすめした本は除く
+- 推測は推測として書く。推測(My guesses)はアプリには表示しない
 
 ## 公開
 
