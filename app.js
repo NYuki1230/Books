@@ -146,7 +146,8 @@ const bars = (rows, empty) => {
 };
 const cols = (id, xl, rows, fmt) => {
   const mx = Math.max(1, ...rows.map((r) => r[1]));
-  $(id).innerHTML = rows.map(([, n]) => `<div><span class="v">${fmt(n)}</span><div class="c" style="height:${(n / mx) * 85}%"></div></div>`).join("");
+  const top = rows.map((r) => r[1]).lastIndexOf(mx); // 最大の年(同数なら新しい年)だけ、グラデーションにする
+  $(id).innerHTML = rows.map(([, n], i) => `<div${i === top ? ' class="peak"' : ""}><span class="v">${fmt(n)}</span><div class="c" style="height:${(n / mx) * 85}%"></div></div>`).join("");
   $(xl).innerHTML = rows.map(([y]) => `<span>${esc(y)}</span>`).join("");
 };
 function renderInsights(done) {
