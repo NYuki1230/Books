@@ -102,8 +102,7 @@ async function loadRecs() {
     `<div class="rec"><b>${esc(i.title)}</b><span class="m">${i.genre ? `<span class="tag">${esc(i.genre)}</span>` : ""}${esc(i.author)}</span><p>${esc(i.reason)}</p></div>`).join("");
   $("forYouBody").innerHTML =
     (items ? `<h3>Picks</h3>${items}` : "") +
-    (c.facts && c.facts.length ? `<h3>What I noticed</h3><ul>${list(c.facts)}</ul>` : "") +
-    (c.guesses && c.guesses.length ? `<h3>My guesses</h3><ul>${list(c.guesses)}</ul>` : "");
+    (c.facts && c.facts.length ? `<h3>What I noticed</h3><ul>${list(c.facts)}</ul>` : "");
   $("forYouDate").textContent = `Updated ${data.updated_on}`;
 }
 
