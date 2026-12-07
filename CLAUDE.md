@@ -1,6 +1,6 @@
 # Books
 
-読書ログの Web アプリ(PWA)。画面は1つにまとめる(Reading・Overview・Log・Insights・For You を縦に並べ、右下の「＋ Add Book」でフォームを開く)。Reading・Overview・Log・フォーム・Insights(年ごとの冊数とページ数、ジャンル別、著者別)は作成済み。For You はあとで足す。構成の基準は `design/single-screen-mock.html`。細かいデザインはこれから詰める。
+読書ログの Web アプリ(PWA)。画面は1つにまとめる(Reading・Overview・Log・Insights・For You を縦に並べ、右下の「＋ Add Book」でフォームを開く)。Reading・Overview・Log・フォーム・Insights は作成済みで、公開済み(`https://nyuki1230.github.io/Books/`、GitHub Pages)。For You は、あとで足す(おすすめを AI で出すなら、API キーをアプリに入れず、Supabase の Edge Function などサーバー側に置く)。アプリの文言は英語にそろえる。
 
 ## 進め方
 
@@ -26,7 +26,7 @@
 ## ファイル構成
 
 - `index.html` / `style.css` / `app.js`: 画面と動き(ビルド不要。Supabase は CDN の ES モジュールで読む)
-- `config.js`: Supabase の Project URL と publishable key だけを入れる(まだ空)
+- `config.js`: Supabase の Project URL と publishable key だけを入れる
 - `manifest.webmanifest` / `sw.js` / `icons/`: ホーム画面に置くための設定(画面の部品だけ控える。本のデータは控えない)
 - `sql/books.sql`: Supabase で実行済みの SQL の控え
 - `design/`: デザインの資料とモック
@@ -45,3 +45,9 @@
 - JSON の取り込みでは、空文字を `null` にし、`rating` と `pages` を数値にする
 - 同じ `id` は二重に入れない
 - 並び順: 開始日の新しい順、次に読了日の新しい順
+
+## 公開
+
+- GitHub: `NYuki1230/Books`(Public)。`design/` と `.claude/` は公開しない(`.gitignore`)
+- 変更したら、コミットして GitHub Desktop で Push する。1〜2分で反映される
+- コミットの名前とメールは、GitHub の noreply アドレス(このリポジトリの設定)
